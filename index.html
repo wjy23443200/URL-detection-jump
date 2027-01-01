@@ -11,13 +11,17 @@
 <body>
   <h1 id="title">正在前往快捷购买页…</h1>
   <p id="status">如果没有自动跳转，请点击下方链接。</p>
-  <a id="purchase" href="https://renyimen.top/quick.html#purchase">前往任意门快捷购买页</a>
+  <nav id="routes" aria-label="快捷购买入口">
+    <a id="purchase" href="https://renyimen.top/quick.html#purchase">前往任意门快捷购买页</a>
+    <p><a href="https://renyimen.sbs/">备用入口一</a> · <a href="https://www.renyimen.sbs/">备用入口二</a></p>
+  </nav>
   <script>
     if (/MicroMessenger|QQ\/|baiduboxapp|QQMail/i.test(navigator.userAgent)) {
       document.getElementById("title").textContent = "请用浏览器打开";
       document.getElementById("status").textContent = "请点击右上角「…」，选择「在浏览器中打开」。";
     } else {
-      window.location.replace(document.getElementById("purchase").href);
+      const routes = document.querySelectorAll("#routes a");
+      window.location.replace(routes[Math.floor(Math.random() * routes.length)].href);
     }
   </script>
 </body>
